@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block title %}Your account{% endblock %}
+{% block content %}
+<h1>Your account</h1>
+<p>Signed in as <strong>{{ email }}</strong>.</p>
+{% if let Some(message) = status %}
+<div class="status" role="status"><strong>Status:</strong> {{ message }}</div>
+{% endif %}
+{% if let Some(message) = error %}
+<div class="error" id="token-error" role="alert"><strong>Error:</strong> {{ message }}</div>
+{% endif %}
+<h2>Bear Notes connection</h2>
+{% if has_bear_token %}
+<p role="status">A Bear API token is configured. Its value is encrypted and is never displayed.</p>
+{% else %}
+<p>No Bear API token is configured.</p>
+{% endif %}
+<form method="post" action="/account/bear-token">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+  <label for="api-token">{% if has_bear_token %}Replace Bear API token{% else %}Bear API token{% endif %} (required)</label>
+  <input id="api-token" name="api_token" type="password" autocomplete="off" required{% if error.is_some() %} aria-invalid="true" aria-describedby="token-error token-hint"{% else %} aria-describedby="token-hint"{% endif %}>
+  <p class="hint" id="token-hint">In Bear, open Help → Advanced → API Token on macOS, or Settings → Advanced → API Token on iOS. Tokens are device-specific.</p>
+  <button type="submit">Save Bear API token</button>
+</form>
+{% if has_bear_token %}
+<form method="post" action="/account/bear-token/delete">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+  <button class="secondary" type="submit">Remove Bear API token</button>
+</form>
+{% endif %}
+<h2>AI agent connection</h2>
+<p>Configure your MCP client with this Streamable HTTP endpoint:</p>
+<p><code>{{ mcp_url }}</code></p>
+<p>The client will discover the OAuth 2.1 authorization server and ask you to sign in and approve access. MCP protocol version <strong>2025-06-18</strong> is supported.</p>
+<form method="post" action="/logout">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+  <button class="secondary" type="submit">Sign out</button>
+</form>
+{% endblock %}

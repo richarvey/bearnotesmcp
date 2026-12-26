@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}Create account{% endblock %}
+{% block content %}
+<h1>Create account</h1>
+{% if let Some(message) = error %}
+<div class="error" id="register-error" role="alert"><strong>Error:</strong> {{ message }}</div>
+{% endif %}
+<form method="post" action="/register">
+  <input type="hidden" name="next" value="{{ next }}">
+  <label for="email">Email address (required)</label>
+  <input id="email" name="email" type="email" value="{{ email }}" autocomplete="username" required{% if error.is_some() %} aria-invalid="true" aria-describedby="register-error"{% endif %}>
+  <label for="password">Password (required)</label>
+  <input id="password" name="password" type="password" autocomplete="new-password" minlength="12" maxlength="128" aria-describedby="password-hint{% if error.is_some() %} register-error{% endif %}" required>
+  <p class="hint" id="password-hint">Use at least 12 characters. You can paste a password from a password manager.</p>
+  <button type="submit">Create account</button>
+</form>
+<p>Already registered? <a href="/login?next={{ next|urlencode }}">Sign in</a>.</p>
+{% endblock %}

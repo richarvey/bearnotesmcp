@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}Sign in{% endblock %}
+{% block content %}
+<h1>Sign in</h1>
+{% if let Some(message) = error %}
+<div class="error" id="login-error" role="alert"><strong>Error:</strong> {{ message }}</div>
+{% endif %}
+<form method="post" action="/login">
+  <input type="hidden" name="next" value="{{ next }}">
+  <label for="email">Email address (required)</label>
+  <input id="email" name="email" type="email" value="{{ email }}" autocomplete="username" required{% if error.is_some() %} aria-invalid="true" aria-describedby="login-error"{% endif %}>
+  <label for="password">Password (required)</label>
+  <input id="password" name="password" type="password" autocomplete="current-password" required{% if error.is_some() %} aria-invalid="true" aria-describedby="login-error"{% endif %}>
+  <button type="submit">Sign in</button>
+</form>
+<p>New here? <a href="/register?next={{ next|urlencode }}">Create an account</a>.</p>
+{% endblock %}
