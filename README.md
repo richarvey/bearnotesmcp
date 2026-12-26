@@ -97,7 +97,7 @@ cargo clippy --all-targets -- -D warnings
 cargo test
 ```
 
-The integration test covers registration, credential storage, dynamic client registration, consent, PKCE rejection, authorization-code reuse, token exchange, refresh rotation and reuse detection, MCP initialization and tool calls, SSE responses, single-use launches, and cross-tenant launch/credential isolation. All credentials in tests are dummy values.
+The 56-test suite covers account validation and session lifecycle, CSRF/Origin protection, encrypted credential replacement and removal, OAuth client/authorization/token edge cases, PKCE and refresh-token reuse, MCP transport and JSON-RPC validation, every Bear tool mapping, launch expiry/replay/revocation, cross-tenant isolation, rate limits, security headers, accessible forms, and HTTP body/media-type limits. Shared fixtures live in `tests/common/`; all credentials in tests are dummy values.
 
 The HTML targets WCAG 2.2 AA semantics, labels, keyboard focus, contrast, target size, and status announcements. Automated tests do not replace a manual NVDA/VoiceOver, zoom, and keyboard audit before a public release.
 

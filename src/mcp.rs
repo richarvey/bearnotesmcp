@@ -561,7 +561,13 @@ async fn call_tool(state: &AppState, user_id: &str, params: Value) -> Result<Val
     validate_params(&bear_params).map_err(CallError::InvalidParams)?;
     let launch = create_launch(state, user_id, action, bear_params)
         .await
-        .map_err(CallError::Execution)?;
+        .map_err(|error| {
+            if error.status == StatusCode::BAD_REQUEST {
+                CallError::InvalidParams(error.message)
+            } else {
+                CallError::Execution(error)
+            }
+        })?;
     Ok(tool_success(action, launch))
 }
 

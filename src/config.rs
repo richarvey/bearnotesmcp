@@ -133,4 +133,21 @@ mod tests {
         let url = Url::parse("http://localhost:8080").unwrap();
         assert!(validate_external_url(&url).is_ok());
     }
+
+    #[test]
+    fn validates_external_url_components() {
+        assert!(validate_external_url(&Url::parse("https://mcp.example.com").unwrap()).is_ok());
+        for value in [
+            "https://mcp.example.com/path",
+            "https://mcp.example.com/?query=value",
+            "https://mcp.example.com/#fragment",
+            "https://user@mcp.example.com",
+            "ftp://mcp.example.com",
+        ] {
+            assert!(
+                validate_external_url(&Url::parse(value).unwrap()).is_err(),
+                "URL {value}"
+            );
+        }
+    }
 }
