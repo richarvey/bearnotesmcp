@@ -1,0 +1,8 @@
+[package]
+name = "bearnotesmcp"
+version = "0.1.0"
+edition = "2021"
+description = "Multi-tenant Bear Notes MCP server"
+license = "MIT"
+
+[dependencies]
