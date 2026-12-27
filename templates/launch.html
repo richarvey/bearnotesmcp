@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}Review Bear action{% endblock %}
+{% block content %}
+<h1>Review Bear action</h1>
+{% if destructive %}
+<div class="error" role="alert"><strong>Warning:</strong> This action can change or remove note content. Review the details before continuing.</div>
+{% endif %}
+<p>You asked to perform this action in Bear:</p>
+<h2>{{ action_title }}</h2>
+<pre id="launch-details">{{ details }}</pre>
+<p>This link is for your account only, expires after two minutes, and can be confirmed once. Bear performs the action locally; its result is not sent back to the AI agent.</p>
+<form method="post" action="{{ launch_path }}" aria-describedby="launch-details">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+  <button type="submit">Open in Bear</button>
+  <a href="/account">Cancel</a>
+</form>
+{% endblock %}

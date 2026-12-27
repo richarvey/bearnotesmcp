@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Bear Notes MCP{% endblock %} · Bear Notes MCP</title>
+  <style>
+    :root { color-scheme: light; font-family: system-ui, sans-serif; }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: #ffffff; color: #172033; line-height: 1.5; }
+    a { color: #064e9b; text-underline-offset: 0.15em; }
+    a:hover { color: #073b76; }
+    a:focus-visible, button:focus-visible, input:focus-visible, main:focus-visible {
+      outline: 0.1875rem solid #9a4d00;
+      outline-offset: 0.1875rem;
+    }
+    .skip-link { position: absolute; left: -625rem; top: 1rem; padding: 0.75rem; background: #ffffff; z-index: 1; }
+    .skip-link:focus { left: 1rem; }
+    header, footer { padding: 1rem max(1rem, calc((100% - 42rem) / 2)); }
+    header { border-bottom: 0.0625rem solid #595f6b; }
+    nav ul { display: flex; flex-wrap: wrap; gap: 1rem; list-style: none; margin: 0; padding: 0; }
+    nav a { display: inline-block; padding: 0.5rem 0; }
+    main { max-width: 42rem; margin: 0 auto; padding: 2rem 1rem; }
+    h1 { font-size: 1.875rem; line-height: 1.2; }
+    label { display: block; font-weight: 650; margin-top: 1.25rem; }
+    input { display: block; width: 100%; min-height: 2.75rem; margin-top: 0.35rem; padding: 0.625rem; border: 0.125rem solid #595f6b; border-radius: 0.25rem; background: #ffffff; color: #172033; font: inherit; }
+    input[aria-invalid="true"] { border-color: #8a1c1c; }
+    button { min-width: 2.75rem; min-height: 2.75rem; margin: 1.25rem 0.75rem 0 0; padding: 0.625rem 1rem; border: 0.125rem solid #064e9b; border-radius: 0.25rem; background: #064e9b; color: #ffffff; font: inherit; font-weight: 650; cursor: pointer; }
+    button.secondary { background: #ffffff; color: #064e9b; }
+    button:hover { background: #073b76; }
+    button.secondary:hover { background: #edf4fb; }
+    .hint { color: #3f4754; font-size: 0.9375rem; }
+    .error, .status { padding: 0.75rem; margin: 1rem 0; border-left: 0.25rem solid; }
+    .error { border-color: #8a1c1c; background: #fff5f5; color: #6f1414; }
+    .status { border-color: #246b45; background: #f0faf4; color: #174c31; }
+    code, pre { overflow-wrap: anywhere; }
+    pre { white-space: pre-wrap; padding: 0.75rem; border: 0.0625rem solid #595f6b; background: #f5f7fa; color: #172033; font: inherit; }
+    footer { border-top: 0.0625rem solid #595f6b; color: #3f4754; }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <header>
+    <nav aria-label="Primary">
+      <ul>
+        <li><a href="/account">Account</a></li>
+        <li><a href="/login">Sign in</a></li>
+        <li><a href="/register">Create account</a></li>
+      </ul>
+    </nav>
+  </header>
+  <main id="main-content" tabindex="-1">
+    {% block content %}{% endblock %}
+  </main>
+  <footer>
+    <p>Help: <a href="https://bear.app/faq/x-callback-url-scheme-documentation/">Bear x-callback-url documentation</a>.</p>
+  </footer>
+</body>
+</html>
